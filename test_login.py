@@ -10,7 +10,7 @@ with sync_playwright() as p:
     err_message = 'Invalid login or password.'
 
     try:
-        page = browser.new_page()c
+        page = browser.new_page()
         page.goto(URL)
         login_button = page.get_by_role('link', name='Login')
         login_button.click()
