@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright
 
 URL = 'http://metalmekid.duckdns.org:5000/'
 USERNAME = 'user123'
