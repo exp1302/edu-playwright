@@ -10,11 +10,11 @@ def test_login_page(page: Page):
     err_message = 'Invalid login or password.'
 
     page.goto("http://metalmekid.duckdns.org:5000/")
-    login_button = page.get_by_role('link', name='Login')
+    login_button = page.get_by_test_id('nav-login')
     login_button.click()
-    login = page.get_by_label('Login')
+    login = page.get_by_test_id('login-username')
     login.fill(USERNAME)
-    password = page.get_by_label('Password')
+    password = page.get_by_test_id('login-password')
     password.fill(PASSWORD)
     confirm_button = page.get_by_test_id('login-submit')
     confirm_button.click()
