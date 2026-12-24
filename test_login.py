@@ -1,8 +1,10 @@
+from faker import Faker
 from playwright.sync_api import sync_playwright
 
 URL = 'http://metalmekid.duckdns.org:5000/'
-USERNAME = 'user123'
-PASSWORD = '123password456'
+fake = Faker()
+USERNAME = fake.first_name().lower()
+PASSWORD = fake.password()
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=False)
