@@ -16,5 +16,8 @@ def test_login_page(page: Page):
     confirm_button = page.get_by_test_id('login-submit')
     confirm_button.click()
     spinner = page.get_by_test_id('login-submit-spinner')
+    err_message = page.get_by_test_id('login-error-inline')
     assert spinner.is_visible(), 'Индикатор загрузки не отображается'
-    assert page.get_by_test_id('login-error-inline').is_visible(), 'Сообщение о ошибке не появляется'
+    spinner.wait_for(state='hidden')
+    assert err_message.inner_text() == 'Invalid login or password.', 'Сообщение о ошибке не появилось'
+
